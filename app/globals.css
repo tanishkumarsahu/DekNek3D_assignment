@@ -1,26 +1,69 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
+@theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-brand: var(--brand);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  :root, .dark {
+    --background: #06060c; 
+    --foreground: #f3f4f6;
+    --border: #1f1f2e;
+    --ring: #6366f1; 
+    --primary: #818cf8;
+    --primary-foreground: #06060c;
+    --muted: #11111a;
+    --muted-foreground: #9ca3af;
+    --accent: #1f1f2e;
+    --accent-foreground: #f3f4f6;
+    --card: #0c0c16;
+    --card-foreground: #f3f4f6;
+    --brand: #6366f1;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-feature-settings: "rlig" 1, "calt" 1;
+    background-image: 
+      radial-gradient(ellipse at top left, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+      radial-gradient(ellipse at bottom right, rgba(167, 139, 250, 0.1) 0%, transparent 40%);
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background-color: rgba(12, 12, 22, 0.6);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+  .input-ring {
+    outline: none;
+    transition: all 0.3s ease;
+  }
+  .input-ring:focus {
+    box-shadow: 0 0 0 2px rgba(129, 140, 248, 0.2);
+    border-color: rgba(129, 140, 248, 0.6);
+  }
+  .gradient-text {
+    background: linear-gradient(135deg, #a78bfa 0%, #818cf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
 }
